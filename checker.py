@@ -49,10 +49,10 @@ def check_claims(reference: str, answer: str) -> list[ClaimVerdict]:
         words = _tokens(claim)
         ranked = sorted(((len(words & st) / max(1, len(words)), i) for i, st in enumerate(source_tokens)), reverse=True)
         score, idx = ranked[0] if ranked else (0.0, -1)
-        evidence = [sources[idx]] if idx >= 0 and score >= 0.25 else []
-        if score >= 0.55:
+        evidence = [sources[idx]] if idx >= 0 and score >= 0.5 else []
+        if score >= 0.75:
             verdict, note = "supported", "Strong wording overlap with the cited reference sentence."
-        elif score >= 0.25:
+        elif score >= 0.5:
             verdict, note = "mixed", "Some wording overlaps, but this checker cannot confirm the full claim."
         else:
             verdict, note = "unsupported", "No sufficiently similar reference sentence was found."
