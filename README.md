@@ -31,6 +31,32 @@ matching reference sentence(s), and a short explanation.
 python -m unittest -v
 ```
 
+## Validation cases
+
+The unit tests cover the bundled supported, mixed, and unsupported examples; splitting
+multiple claims in one answer; and labeled claims against a policy written as individual
+rules:
+
+1. Employees may take 20 paid vacation days each year.
+2. Vacation requests must be submitted at least two weeks in advance.
+3. Unused vacation days expire at the end of the calendar year.
+
+Expected labels for the rule-based sample:
+
+| Claim | Expected verdict |
+| --- | --- |
+| Employees may take 20 paid vacation days each year. | supported |
+| Employees may take 20 paid vacation days each year, and unused days carry over. | mixed |
+| Office kitchens provide free lunches every Friday. | unsupported |
+
+Manual CLI checks also covered:
+
+- Unrelated claims about Mars having two moons and Tokyo being Japan's capital returned
+  `unsupported` with no evidence against a returns-and-refunds policy.
+- Paraphrased claims about sending back unopened products within 30 days and refunds
+  going to the original payment method returned `mixed`, with the closest policy sentence
+  shown as evidence.
+
 ## How it works
 
 The checker splits text into sentences (and some contrast clauses), compares meaningful words
