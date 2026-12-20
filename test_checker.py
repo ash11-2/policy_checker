@@ -14,5 +14,20 @@ class CheckerExamplesTest(unittest.TestCase):
         self.assertEqual(len(verdicts), 2)
         self.assertEqual([v.verdict for v in verdicts], ["supported", "unsupported"])
 
+    def test_labeled_claims_against_individual_policy_rules(self):
+        policy = (
+            "Rule 1: Employees may take 20 paid vacation days each year.\n"
+            "Rule 2: Vacation requests must be submitted at least two weeks in advance.\n"
+            "Rule 3: Unused vacation days expire at the end of the calendar year."
+        )
+        samples = [
+            ("supported", "Employees may take 20 paid vacation days each year."),
+            ("mixed", "Employees may take 20 paid vacation days each year, and unused days carry over."),
+            ("unsupported", "Office kitchens provide free lunches every Friday."),
+        ]
+        for expected, claim in samples:
+            with self.subTest(expected=expected, claim=claim):
+                self.assertEqual(check_claims(policy, claim)[0].verdict, expected)
+
 if __name__ == "__main__":
     unittest.main()
