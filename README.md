@@ -49,13 +49,25 @@ Expected labels for the rule-based sample:
 | Employees may take 20 paid vacation days each year, and unused days carry over. | mixed |
 | Office kitchens provide free lunches every Friday. | unsupported |
 
+The bundled customer returns example uses this policy:
+
+> Customers may return unopened items within 30 days of delivery. Refunds are issued to the original payment method.
+
+Its labeled sample claims are:
+
+| Claim | Expected verdict |
+| --- | --- |
+| Customers may return unopened items within 30 days of delivery. | supported |
+| Customers can return opened items for 90 days and receive store credit. | unsupported |
+| Customers may return unopened items within 30 days of delivery, and the refund is issued as cash immediately. | mixed |
+
 Manual CLI checks also covered:
 
 - Unrelated claims about Mars having two moons and Tokyo being Japan's capital returned
   `unsupported` with no evidence against a returns-and-refunds policy.
-- Paraphrased claims about sending back unopened products within 30 days and refunds
-  going to the original payment method returned `mixed`, with the closest policy sentence
-  shown as evidence.
+- The paraphrases “Customers may send back unopened products within 30 days after
+  arrival” and “The original payment method receives the refund” returned `mixed`, with
+  the closest policy sentence shown as evidence.
 
 ## How it works
 
